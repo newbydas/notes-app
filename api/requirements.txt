@@ -1,0 +1,13 @@
+flask
+flask-sqlalchemy
+flask-socketio
+flask-limiter[redis]
+eventlet
+python-dateutil
+redis
+gunicorn
+psycopg2-binary
+
+pytest
+requests
+pytest-xdist
