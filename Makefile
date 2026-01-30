@@ -28,7 +28,7 @@ test:
 
 # Simulate a crash of one API container
 kill-one:
-	docker kill $$(docker ps -q --filter "name=api" | head -n 1)
+	powershell -Command "docker ps -q --filter 'name=api' | Select-Object -First 1 | ForEach-Object { docker kill $_ }"
 
 logs:
 	$(DC) logs -f api
