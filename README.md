@@ -54,7 +54,7 @@ notes-app/
 ├── docker-compose.yml
 ├── Makefile
 └── README.md
-
+```text
 ---
 
 ## Why These Choices?
