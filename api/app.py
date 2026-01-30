@@ -2,6 +2,7 @@ import os, json, time, uuid, logging
 from flask import Flask, request, jsonify, Response, stream_with_context
 from flask_socketio import SocketIO
 from flask_limiter import Limiter
+from flask_limiter.errors import RateLimitExceeded
 from flask_limiter.util import get_remote_address
 from flask_sqlalchemy import SQLAlchemy
 from sqlalchemy import func
@@ -114,11 +115,19 @@ def sse_stream():
                 yield ": ping\n\n"
     return Response(stream_with_context(event_stream()), mimetype="text/event-stream")
 
-@app.errorhandler(429)
-def ratelimit_handler(e):
-    global METRICS
-    METRICS["rate_limit_hits"] = METRICS.get("rate_limit_hits", 0) + 1
+# @app.errorhandler(429)
+# def ratelimit_handler(e):
+#     global METRICS
+#     METRICS["rate_limit_hits"] = METRICS.get("rate_limit_hits", 0) + 1
     
+#     return jsonify({
+#         "status": "error",
+#         "error": "Rate limit exceeded",
+#         "message": "You are creating notes too fast. Please wait a minute."
+#     }), 429
+
+@app.errorhandler(RateLimitExceeded)
+def ratelimit_handler(e):
     return jsonify({
         "status": "error",
         "error": "Rate limit exceeded",

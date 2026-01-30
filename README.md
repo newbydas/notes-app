@@ -36,19 +36,21 @@ This project demonstrates real-time communication with **multiple backend replic
 
 ## Project Structure
 
-notes-app
-├── api/ # Flask backend
-│ ├── app.py
-│ ├── Dockerfile
-│ └── requirements.txt
-├── frontend/ # React + TypeScript
-│ ├── src/hooks/ # WS → SSE fallback logic
-│ ├── Dockerfile
-│ └── nginx.conf
-├── proxy/ # Nginx reverse proxy
-│ ├── nginx.conf
-│ └── Dockerfile
-├── tests/ # Integration tests
+```text
+notes-app/
+├── api/                    # Flask backend
+│   ├── app.py
+│   ├── Dockerfile
+│   └── requirements.txt
+├── frontend/               # React + TypeScript
+│   ├── src/
+│   │   └── hooks/          # WS → SSE fallback logic
+│   ├── Dockerfile
+│   └── nginx.conf
+├── proxy/                  # Nginx reverse proxy
+│   ├── nginx.conf
+│   └── Dockerfile
+├── tests/                  # Integration tests
 ├── docker-compose.yml
 ├── Makefile
 └── README.md
@@ -72,9 +74,23 @@ notes-app
 
 ---
 
+## Installations
+
+>> cd api
+>> pip install -r requirements.txt
+
+>> cd ../frontend
+>> npm install
+
+>> cd ..
+
+---
+
 ## How to Run
 
 ### Start the full system (2 API replicas)
+
+Note: Make sure to return back to root
 
 RUN
 >> make up-scale
